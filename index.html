@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe Lab Admin — Painel de Controle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .btn-google-admin {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1.5px solid #D4BFA3;
+      color: #2E1D12;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .btn-google-admin:hover:not(:disabled) {
+      background: #F4ECDF;
+      border-color: #C98A4B;
+    }
+    .admin-verified-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #EFF5E6;
+      border: 1px solid #C6D9A8;
+      color: #5A7A2F;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .admin-verified-pill button {
+      background: none;
+      color: #4A2E1C;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TELA DE ACESSO ADMIN ==================== -->
+  <section id="adminAuthScreen" class="admin-auth-screen">
+    <div class="admin-auth-card">
+      <div class="admin-auth-head">
+        <div class="brand-mark-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="wordmark">Swipe <span>Lab</span> <small>Admin</small></div>
+        <p>Área restrita. Entre com a conta Google administradora e confirme a senha do painel.</p>
+      </div>
+
+      <!-- Passo 1: Login Google Admin -->
+      <div id="adminGoogleStep">
+        <button type="button" class="btn-google-admin" id="btnAdminGoogleAuth">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.26-.96 2.33-2.04 3.04l3.3 2.56c1.93-1.78 3.04-4.4 3.04-7.52 0-.72-.06-1.42-.18-2.08H12z"/>
+            <path fill="#34A853" d="M12 22c2.76 0 5.08-.91 6.77-2.48l-3.3-2.56c-.91.61-2.08.98-3.47.98-2.67 0-4.93-1.8-5.74-4.22H2.85v2.64C4.53 19.71 7.99 22 12 22z"/>
+            <path fill="#4A90E2" d="M6.26 13.72A5.99 5.99 0 0 1 5.95 12c0-.6.11-1.18.31-1.72V7.64H2.85A9.99 9.99 0 0 0 2 12c0 1.61.39 3.14 1.08 4.36l3.18-2.64z"/>
+            <path fill="#FBBC05" d="M12 6.06c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.07 2.99 14.76 2 12 2 7.99 2 4.53 4.29 2.85 7.64l3.41 2.64C7.07 7.86 9.33 6.06 12 6.06z"/>
+          </svg>
+          <span>Continuar com Google (Admin)</span>
+        </button>
+      </div>
+
+      <!-- Passo 2: Senha do Painel -->
+      <form id="adminLoginForm" class="admin-auth-form" style="display:none;">
+        <div class="admin-verified-pill">
+          <span id="adminVerifiedEmail"></span>
+          <button type="button" id="btnAdminSwitchGoogle">Trocar conta</button>
+        </div>
+        <div class="field-group">
+          <label for="adminPasswordInput">Senha de acesso</label>
+          <div class="password-input-wrap">
+            <input type="password" id="adminPasswordInput" placeholder="Digite a senha do painel" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-pass" id="btnTogglePass" aria-label="Mostrar senha">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-full" id="btnAdminLogin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Entrar no Painel
+        </button>
+      </form>
+
+      <div class="auth-msg" id="adminAuthMsg" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAINEL ADMINISTRATIVO ==================== -->
+  <div id="adminAppScreen" class="admin-app-screen" style="display:none;">
+    <header class="admin-header">
+      <div class="header-left">
+        <div class="brand-sm" id="adminBrandHome">
+          <div class="brand-mark-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="wordmark-sm">Swipe <span>Lab</span></div>
+          <span class="admin-badge-pill">Admin</span>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-link active" id="navAdminOverview" data-admin-view="overview" type="button">Visão Geral</button>
+          <button class="nav-link" id="navAdminPayments" data-admin-view="payments" type="button">
+            Pagamentos PIX
+            <span class="nav-count-badge" id="pendingPaymentsCount" style="display:none;">0</span>
+          </button>
+          <button class="nav-link" id="navAdminUsers" data-admin-view="users" type="button">Usuários</button>
+          <button class="nav-link" id="navAdminCoupons" data-admin-view="coupons" type="button">Cupons</button>
+          <button class="nav-link" id="navAdminSupport" data-admin-view="support" type="button">
+            Suporte
+            <span class="nav-count-badge" id="openTicketsCount" style="display:none;">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="rtdb-live-indicator">
+          <span class="live-dot"></span>
+          <span>RTDB Conectado</span>
+        </div>
+        <button class="btn-logout" id="btnAdminLogout" type="button">Bloquear Painel</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- ==================== VIEW: VISÃO GERAL ==================== -->
+      <section id="viewAdminOverview" class="admin-view">
+        <div class="view-head">
+          <div>
+            <h1>Visão Geral</h1>
+            <p>Acompanhamento em tempo real dos assinantes, pagamentos PIX e solicitações.</p>
+          </div>
+          <button class="btn-secondary-sm" id="btnRefreshOverview" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            Sincronizado
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Total de usuários</span>
+              <strong id="statTotalUsers">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon accent">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Planos pagos ativos</span>
+              <strong id="statActivePaid">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon warning">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>PIX aguardando análise</span>
+              <strong id="statPendingPayments">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Receita aprovada</span>
+              <strong id="statTotalRevenue">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-split">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h2>Pagamentos pendentes</h2>
+              <button class="link-action" id="btnGoToPayments" type="button">Ver todos</button>
+            </div>
+            <div id="overviewPendingList" class="compact-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h2>Usuários recentes</h2>
+              <button class="link-action" id="btnGoToUsers" type="button">Gerenciar</button>
+            </div>
+            <div id="overviewRecentUsers" class="compact-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PAGAMENTOS PIX ==================== -->
+      <section id="viewAdminPayments" class="admin-view" style="display:none;">
+        <div class="view-head">
+          <div>
+            <h1>Aprovação de Pagamentos PIX</h1>
+            <p>Confira os comprovantes enviados pelos usuários e libere o plano correspondente.</p>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="paymentsFilterTabs">
+          <button class="filter-tab active" data-payment-filter="pending" type="button">Pendentes</button>
+          <button class="filter-tab" data-payment-filter="approved" type="button">Aprovados</button>
+          <button class="filter-tab" data-payment-filter="rejected" type="button">Recusados</button>
+          <button class="filter-tab" data-payment-filter="all" type="button">Todos</button>
+        </div>
+
+        <div id="paymentsListContainer" class="payments-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW: USUÁRIOS ==================== -->
+      <section id="viewAdminUsers" class="admin-view" style="display:none;">
+        <div class="view-head">
+          <div>
+            <h1>Gestão de Usuários</h1>
+            <p>Altere planos manualmente, resete limites mensais ou aplique banimentos em tempo real.</p>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="userSearchInput" placeholder="Buscar por nome, e-mail ou UID...">
+          </div>
+          <select id="userPlanFilter">
+            <option value="all">Todos os planos</option>
+            <option value="free">Gratuito</option>
+            <option value="flow">FLOW</option>
+            <option value="prime">PRIME</option>
+          </select>
+          <select id="userStatusFilter">
+            <option value="all">Todos os status</option>
+            <option value="active">Somente ativos</option>
+            <option value="banned">Somente banidos</option>
+          </select>
+        </div>
+
+        <div id="usersListContainer" class="users-list"></div>
+      </section>
+
+      <!-- ==================== VIEW: CUPONS ==================== -->
+      <section id="viewAdminCoupons" class="admin-view" style="display:none;">
+        <div class="view-head">
+          <div>
+            <h1>Cupons de Desconto</h1>
+            <p>Crie códigos promocionais para o checkout PIX dos planos FLOW e PRIME.</p>
+          </div>
+        </div>
+
+        <div class="coupons-layout">
+          <div class="panel-card">
+            <h2 class="card-subtitle">Novo cupom</h2>
+            <form id="couponCreateForm" class="coupon-form">
+              <div class="field-group">
+                <label for="couponCodeInput">Código do cupom</label>
+                <input type="text" id="couponCodeInput" placeholder="Ex: LANCAMENTO25" required>
+              </div>
+              <div class="field-group">
+                <label for="couponDiscountInput">Desconto (%)</label>
+                <input type="number" id="couponDiscountInput" min="1" max="90" value="15" required>
+              </div>
+              <button type="submit" class="btn-primary-full" id="btnCreateCoupon">Salvar cupom</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="card-subtitle">Cupons cadastrados</h2>
+            <div id="couponsListContainer" class="compact-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: SUPORTE ==================== -->
+      <section id="viewAdminSupport" class="admin-view" style="display:none;">
+        <div class="view-head">
+          <div>
+            <h1>Chamados de Suporte</h1>
+            <p>Mensagens enviadas pelos usuários através do botão de suporte.</p>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="supportFilterTabs">
+          <button class="filter-tab active" data-support-filter="open" type="button">Em aberto</button>
+          <button class="filter-tab" data-support-filter="resolved" type="button">Resolvidos</button>
+          <button class="filter-tab" data-support-filter="all" type="button">Todos</button>
+        </div>
+
+        <div id="supportTicketsContainer" class="tickets-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: VISUALIZAR COMPROVANTE ==================== -->
+  <div class="modal-backdrop" id="modalProofViewer" style="display:none;">
+    <div class="modal-card modal-proof-card">
+      <button class="modal-close" id="btnCloseProofModal" type="button" aria-label="Fechar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <div class="proof-modal-head">
+        <span class="admin-badge-pill">Comprovante PIX</span>
+        <h2 id="proofModalTitle">Análise de pagamento</h2>
+        <div class="proof-modal-meta" id="proofModalMeta"></div>
+      </div>
+
+      <div class="proof-image-stage">
+        <img id="proofModalImg" src="" alt="Comprovante enviado pelo usuário">
+      </div>
+
+      <div class="proof-modal-actions" id="proofModalActions">
+        <button class="btn-reject" id="btnProofReject" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          Recusar pagamento
+        </button>
+        <button class="btn-approve" id="btnProofApprove" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Aprovar e liberar plano
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
